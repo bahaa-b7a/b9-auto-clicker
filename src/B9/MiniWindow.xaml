@@ -1,0 +1,45 @@
+﻿<Window x:Class="B9.MiniWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="B9"
+        Width="146" Height="34"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        Opacity="0.5"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Grid x:Name="RootGrid" Background="#01000000"
+          ToolTip="Project B9 — click to open, drag to move, right-click for actions">
+        <Border x:Name="Shell" CornerRadius="17" Background="#F00A0E15"
+                BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1">
+            <Grid Margin="13,0,13,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Ellipse x:Name="DotL" Width="7" Height="7" Fill="{StaticResource Track}"/>
+                    <Ellipse x:Name="DotR" Width="7" Height="7" Fill="{StaticResource Track}" Margin="6,0,0,0"/>
+                    <Ellipse x:Name="DotK" Width="7" Height="7" Fill="{StaticResource Track}" Margin="6,0,0,0"/>
+                    <Rectangle Width="1" Height="13" Fill="{StaticResource BorderBrushSoft}" Margin="8,0,7,0"/>
+                    <TextBlock x:Name="TxtMult" Text="×" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                               FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource Track}"/>
+                </StackPanel>
+
+                <TextBlock x:Name="TxtRate" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           FontFamily="{StaticResource MonoFont}" FontSize="10.5"
+                           Foreground="{StaticResource Dim}" Text="idle"/>
+            </Grid>
+        </Border>
+
+        <Grid.ContextMenu>
+            <ContextMenu>
+                <MenuItem x:Name="MiOpen" Header="Open B9"/>
+                <MenuItem x:Name="MiStop" Header="Stop all channels"/>
+                <MenuItem x:Name="MiExit" Header="Exit"/>
+            </ContextMenu>
+        </Grid.ContextMenu>
+    </Grid>
+</Window>

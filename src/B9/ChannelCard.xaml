@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="B9.ChannelCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource UiFont}">
+    <Border x:Name="Root" Style="{StaticResource Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- header -->
+            <Grid Grid.Row="0" Margin="0,0,0,10">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="Dot" Width="9" Height="9" Fill="{StaticResource Track}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtTitle" Style="{StaticResource T.Head}" Margin="9,0,0,0" Text="LEFT CLICK"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtLive" Style="{StaticResource T.Value}" Text="0.0/s" Margin="0,0,10,0"/>
+                    <CheckBox x:Name="ChkEnabled" Style="{StaticResource Switch}" Content=""
+                              ToolTip="Enable / disable this channel"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- trigger + mode -->
+            <Grid Grid.Row="1" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource T.Label}" Text="TRIGGER" Width="78"/>
+                    <Button x:Name="BtnTrigger" Style="{StaticResource Btn.Key}" Content="F6"
+                            ToolTip="Click, then press any key or Mouse 3/4/5. Esc cancels."/>
+                </StackPanel>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Background="{StaticResource Surface2}" BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1" CornerRadius="7" Padding="2">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="RbHold" Style="{StaticResource Seg}" Content="Hold" IsChecked="True"/>
+                        <RadioButton x:Name="RbToggle" Style="{StaticResource Seg}" Content="Toggle"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- key to send (third channel only) -->
+            <StackPanel x:Name="RowSendKey" Grid.Row="2" Orientation="Horizontal"
+                        Margin="0,0,0,8" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource T.Label}" Text="SENDS" Width="78"/>
+                <Button x:Name="BtnSendKey" Style="{StaticResource Btn.Key}" Content="Space"
+                        ToolTip="Which key this channel presses. Click, then press the key."/>
+            </StackPanel>
+
+            <!-- cps -->
+            <Grid Grid.Row="3" Margin="0,2,0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="78"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="56"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource T.Label}" Text="RATE"/>
+                <Slider x:Name="SldCps" Grid.Column="1" Style="{StaticResource AccentSlider}"
+                        Minimum="1" Maximum="100" Value="12"/>
+                <TextBlock x:Name="TxtCps" Grid.Column="2" Style="{StaticResource T.Value}" Text="12"/>
+            </Grid>
+
+            <!-- hold -->
+            <Grid Grid.Row="4" Margin="0,2,0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="78"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="56"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource T.Label}" Text="HOLD"
+                           ToolTip="Percentage of each cycle the button stays pressed."/>
+                <Slider x:Name="SldHold" Grid.Column="1" Style="{StaticResource AccentSlider}"
+                        Minimum="1" Maximum="99" Value="50"/>
+                <TextBlock x:Name="TxtHold" Grid.Column="2" Style="{StaticResource T.Value}" Text="50%"/>
+            </Grid>
+
+            <!-- variance -->
+            <Grid Grid.Row="5" Margin="0,2,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="78"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="56"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource T.Label}" Text="RANDOM"
+                           ToolTip="0% = mathematically exact timing. Above 0% each cycle is randomised by that amount."/>
+                <Slider x:Name="SldVar" Grid.Column="1" Style="{StaticResource AccentSlider}"
+                        Minimum="0" Maximum="50" Value="0"/>
+                <TextBlock x:Name="TxtVar" Grid.Column="2" Style="{StaticResource T.Value}" Text="off"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
