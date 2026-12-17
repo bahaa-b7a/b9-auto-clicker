@@ -1,0 +1,5 @@
+rust/target/
+publish/
+_old-csharp/
+graphify-out/
+*.log

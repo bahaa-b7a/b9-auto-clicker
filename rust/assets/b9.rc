@@ -1,0 +1,34 @@
+#pragma code_page(65001)
+#include <winres.h>
+
+// Icon id 1: the exe icon, the tray icon and the window icon all load this one.
+1 ICON "icon.ico"
+
+// asInvoker on purpose: B9 elevates itself only when no copy is running yet,
+// so a second launch can hand off to the running copy without a UAC prompt.
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "b9.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 10,0,0,0
+ PRODUCTVERSION 10,0,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "bahaa"
+      VALUE "FileDescription", "Project B9"
+      VALUE "FileVersion", "10.0.0"
+      VALUE "InternalName", "B9"
+      VALUE "OriginalFilename", "B9.exe"
+      VALUE "ProductName", "Project B9"
+      VALUE "ProductVersion", "10.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

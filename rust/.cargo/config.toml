@@ -1,0 +1,4 @@
+# One self-contained B9.exe: link the C runtime statically so the exe needs no
+# vcruntime140.dll / VC++ redistributable on the target machine.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
