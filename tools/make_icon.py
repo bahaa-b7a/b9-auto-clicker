@@ -150,7 +150,7 @@ SMALL = {"B": ["110", "101", "110", "101", "110"], "9": ["111", "101", "111", "0
 
 def tiny(n):
     """Pixel-drawn icon for 16, 24 and 32 px."""
-    px = {16: 2, 24: 3, 32: 3}[n]
+    px = {16: 2, 24: 3, 32: 3, 48: 5}[n]
     img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # tile: 7 letter columns + 1 margin each side, height 5 rows + margins
@@ -204,9 +204,12 @@ def tiny(n):
 
 
 def build():
-    m = master()
+    # The 32 px pixel design is the icon: bigger sizes are exact pixel-for-pixel blow-ups.
+    base32 = tiny(32)
+    m = base32.resize((S, S), Image.NEAREST)
     m.save(f"{OUT}/icon-master.png")
-    imgs = {sz: m.resize((sz, sz), Image.LANCZOS) for sz in (256, 128, 64, 48)}
+    imgs = {sz: base32.resize((sz, sz), Image.NEAREST) for sz in (256, 128, 64)}
+    imgs[48] = tiny(48)
     for sz in (32, 24, 16):
         imgs[sz] = tiny(sz)
     for sz, im in imgs.items():
@@ -217,7 +220,7 @@ def build():
     W, H = 1000, 520
     sh = Image.new("RGBA", (W, H), (24, 26, 30, 255))
     d = ImageDraw.Draw(sh)
-    d.text((24, 14), "A2 stream: final", font=font(30), fill=(230, 230, 230))
+    d.text((24, 14), "B9 pixel icon", font=font(30), fill=(230, 230, 230))
     sh.alpha_composite(m.resize((300, 300), Image.LANCZOS), (24, 64))
     for row, bg in enumerate([(24, 26, 30, 255), (243, 243, 243, 255)]):
         y = 390 + row * 64
