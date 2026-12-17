@@ -25,46 +25,19 @@
 
 ## Why B9
 
-- **A profile for every app.** B9 watches which app is in front and loads its settings by itself: fast clicks in your game, slow ones in your browser, nothing at all on your desktop. Apps without a profile use **Global**, or B9 pauses there if you turn on *Only my apps*.
-- **Super light and fast.** Native Rust in a single 6 MB file with nothing to install. The window opens in under a second, and while it waits B9 uses less than 1% of one CPU core.
-- **Three channels.** Left click (`F6`), right click (`F7`) and a key press (`F8`). Each one can be held or toggled, with its own rate (1 to 100 per second), hold time and randomness. Any key or mouse button can be the trigger.
-- **Click multiplier.** Adds up to ×5 clicks on top of your own fast clicking, once you pass a speed you choose.
-- **Precise timing.** A high-priority engine with a high-resolution timer keeps jitter well under a millisecond.
-- **Never in the way.** Shrink B9 to a small always-on-top pill, or hide it in the tray. Opening it again brings the same window back; it never starts a second copy.
-- **Made to look good.** Dark charcoal surfaces, neon accents, and live dot-matrix effects that react to your mouse.
+- **A profile for every app.** B9 sees which app is in front and loads its settings by itself. Apps without a profile use **Global**, or B9 pauses there with *Only my apps*.
+- **Super light and fast.** One 6 MB native Rust file. Opens in under a second and idles below 1% of one CPU core.
+- **Three channels.** Left click (`F6`), right click (`F7`) and a key press (`F8`), each held or toggled, with its own rate (1–100/s), hold time and randomness. Any key or mouse button can be the trigger.
+- **Click multiplier.** Adds up to ×5 clicks on top of your own fast clicking.
+- **Precise timing.** A high-priority engine keeps jitter well under a millisecond.
+- **Never in the way.** Shrink it to an always-on-top pill or hide it in the tray.
+
+Good for idle and clicker games, repetitive clicking or typing at work, and stress-testing your own apps.
 
 <p align="center">
   <img src="docs/img/multiplier.png" width="49%" alt="Click multiplier">
   <img src="docs/img/picker.png" width="49%" alt="Adding an app">
 </p>
-
-## Good for
-
-- **Idle and clicker games**, and any game that lets you automate clicking.
-- **Repetitive work**: clicking through lists, forms and dialogs, or pressing the same key over and over.
-- **Testing**: hammering a button or a page to see how your own app holds up.
-
-## B9 and OP Auto Clicker
-
-OP Auto Clicker is the best-known free auto clicker, and it does some things B9 does not. Here is an honest side by side.
-
-| | B9 | OP Auto Clicker |
-| --- | :---: | :---: |
-| Free and open source | ✅ | ✅ |
-| Portable, nothing to install | ✅ | ✅ |
-| Separate settings per app, switched by itself | ✅ | — |
-| Left and right click | ✅ | ✅ |
-| Middle, double and triple click | — | ✅ |
-| Repeat a keyboard key | ✅ | — |
-| Hold-to-click mode as well as start/stop | ✅ | — |
-| Random timing | ✅ | — |
-| Click multiplier for your own clicks | ✅ | — |
-| Click at a fixed spot on the screen | — | ✅ |
-| Stop after a set number of clicks | — | ✅ |
-| Change the hotkeys | ✅ | ✅ |
-| Also on macOS and Android | — | ✅ |
-
-— means the feature is not offered, or for OP Auto Clicker not listed on [its official site](https://www.opautoclicker.com/) (checked December 2026).
 
 ## Get started
 
@@ -81,24 +54,14 @@ Settings are saved in `%APPDATA%\B9`. To remove B9, delete the exe and that fold
 
 ## Build it yourself
 
-You need the Rust toolchain (stable, MSVC) on Windows.
+With the Rust toolchain (stable, MSVC) on Windows:
 
 ```powershell
 cd rust
-cargo build --release
-# the app is at rust\target\release\B9.exe
+cargo build --release   # rust\target\release\B9.exe
 ```
 
-The icon is drawn by `tools/make_icon.py` (Python + Pillow).
-
-## How it is built
-
-| Part | Where |
-| --- | --- |
-| Window and effects | `rust/src/ui` (eframe/egui on OpenGL) |
-| Click engine, hotkeys, raw input | `rust/src/core` |
-| Per-app profiles | `rust/src/profiles.rs`, `rust/src/state.rs` |
-| Tray, single instance | `rust/src/shell.rs` |
+The UI lives in `rust/src/ui`, the click engine in `rust/src/core`.
 
 ## Older versions
 
@@ -106,8 +69,4 @@ The icon is drawn by `tools/make_icon.py` (Python + Pillow).
 
 ## Use it fairly
 
-Many online games forbid auto-clickers. Check the rules of the game or service before you use B9 there.
-
-## License
-
-[MIT](LICENSE). Use it, change it, share it.
+Many online games forbid auto-clickers, so check the rules first. Licensed [MIT](LICENSE).
