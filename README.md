@@ -68,6 +68,10 @@ The icon is drawn by `tools/make_icon.py` (Python + Pillow).
 | Per-app profiles | `rust/src/profiles.rs`, `rust/src/state.rs` |
 | Tray, single instance | `rust/src/shell.rs` |
 
+## Older versions
+
+**v9** was written in C# with .NET 8 and WPF, with one set of settings for all apps. Download it from the [v9.0.0 release](https://github.com/bahaa-b7a/project-b9/releases/tag/v9.0.0) (needs the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)). Its code is on the [`v9-csharp` branch](https://github.com/bahaa-b7a/project-b9/tree/v9-csharp).
+
 ## Use it fairly
 
 Many online games forbid auto-clickers. Check the rules of the game or service before you use B9 there.
