@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A fast, good-looking auto-clicker for Windows, with a profile for every app.</b><br>
-  One small <code>B9.exe</code>. No installer, no runtime, no ads.
+  Super light and fast: one 6 MB <code>B9.exe</code>. No installer, no runtime, no ads.
 </p>
 
 <p align="center">
@@ -14,6 +14,7 @@
   <a href="https://bahaa-b7a.github.io/project-b9/"><img src="https://img.shields.io/badge/Website-open-FF3FB4?style=for-the-badge&labelColor=0B0C0E" alt="Website"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-FFB020?style=for-the-badge&labelColor=0B0C0E" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Rust-egui-white?style=for-the-badge&labelColor=0B0C0E" alt="Built with Rust">
+  <img src="https://img.shields.io/badge/Size-6%20MB-00E5C8?style=for-the-badge&labelColor=0B0C0E" alt="6 MB">
 </p>
 
 <p align="center">
@@ -22,6 +23,7 @@
 
 ## Why B9
 
+- **Super light and fast.** Native Rust in a single 6 MB file with nothing to install. The window opens in under a second, and while it waits B9 uses less than 1% of one CPU core.
 - **A profile for every app.** B9 watches which app is in front and loads its settings by itself. Apps without a profile use **Global**, or B9 pauses there if you turn on *Only my apps*.
 - **Three channels.** Left click (`F6`), right click (`F7`) and a key press (`F8`). Each one can be held or toggled, with its own rate (1 to 100 per second), hold time and randomness. Any key or mouse button can be the trigger.
 - **Click multiplier.** Adds up to ×5 clicks on top of your own fast clicking, once you pass a speed you choose.
