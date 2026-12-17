@@ -71,3 +71,7 @@ The icon is drawn by `tools/make_icon.py` (Python + Pillow).
 ## Use it fairly
 
 Many online games forbid auto-clickers. Check the rules of the game or service before you use B9 there.
+
+## License
+
+[MIT](LICENSE). Use it, change it, share it.
